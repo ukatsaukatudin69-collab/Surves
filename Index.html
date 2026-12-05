@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kualitas Udara Sekolah Tangsel</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#14213d;--mute:#6b7488;--line:#e5e8ee;--s1:#2563eb;--s2:#0f9d73;--bm:#d9480f;--who:#6b7488;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--card:#161d2e;--ink:#e8ecf4;--mute:#8b95ab;--line:#252e44;--s1:#6b9bff;--s2:#3ecf9f;--bm:#ff9a62;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--card:#161d2e;--ink:#e8ecf4;--mute:#8b95ab;--line:#252e44;--s1:#6b9bff;--s2:#3ecf9f;--bm:#ff9a62;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:20px 16px 32px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;margin:0;letter-spacing:-.2px}header span{color:var(--mute);font-size:12px}
+.g{display:grid;gap:12px}.k{grid-template-columns:repeat(4,1fr)}.c2{grid-template-columns:3fr 2fr;margin-top:12px}
+@media(max-width:760px){.k{grid-template-columns:1fr 1fr}.c2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kl{color:var(--mute);font-size:12px}.kv{font-size:24px;font-weight:650;letter-spacing:-.5px;margin-top:2px;font-variant-numeric:tabular-nums}.kv small{font-size:12px;font-weight:400;color:var(--mute)}.ks{color:var(--mute);font-size:12px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hd h2{font-size:14px;margin:0;font-weight:600}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-size:12px;padding:4px 10px;border-radius:6px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+#chart{width:100%;height:auto;display:block}
+#chart text{fill:var(--mute);font-size:11px}
+.bar{cursor:pointer;transition:opacity .15s}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:6px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lg i.l{height:0;width:16px;border-top:2px dashed;border-radius:0;vertical-align:3px}
+.row{display:grid;grid-template-columns:1fr 38px;gap:2px 8px;padding:5px 0;cursor:pointer;transition:opacity .15s}
+.row .n{font-size:12.5px;display:flex;justify-content:space-between;gap:6px}.row .n em{font-style:normal;color:var(--mute);font-size:11.5px}
+.row .t{grid-column:1;height:10px;background:var(--bg);border-radius:4px;overflow:hidden}
+.row .f{height:100%;border-radius:4px;transition:width .5s}
+.row .v{grid-row:1/3;grid-column:2;text-align:right;align-self:center;font-weight:600;font-variant-numeric:tabular-nums;font-size:12.5px}
+.dim{opacity:.3}
+.map{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.map a{color:var(--ink);text-decoration:none;font-size:12.5px;border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px}
+.map a:hover{border-color:var(--s1)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:8px;font-size:12px;line-height:1.4;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap}
+footer{margin-top:14px;color:var(--mute);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="w">
+<header><h1>Kualitas Udara Sekolah · Tangerang Selatan</h1><span>9–10 November 2026 · Trotec BQ 30</span></header>
+
+<div class="g k" id="kpi"></div>
+
+<div class="g c2">
+  <div class="card">
+    <div class="hd"><h2 id="mt">PM 2.5 per lokasi (µg/m³)</h2>
+      <div class="ctl">
+        <div class="seg" id="sp"><button data-p="pm25" class="on">PM 2.5</button><button data-p="pm10">PM 10</button></div>
+        <div class="seg" id="ss"><button data-s="all" class="on">Semua</button><button data-s="0">MTs</button><button data-s="1">MAN 1</button></div>
+      </div></div>
+    <svg id="chart" viewBox="0 0 560 280" role="img" aria-label="Grafik kualitas udara per lokasi"></svg>
+    <div class="lg"><span><i style="background:var(--s1)"></i>MTs Serpong</span><span><i style="background:var(--s2)"></i>MAN 1 Tangsel</span><span><i class="l" style="color:var(--bm)"></i>Baku mutu 24 jam (PP 22/2021)</span><span><i class="l" style="color:var(--who)"></i>Pedoman WHO 2021</span></div>
+  </div>
+  <div class="card"><div class="hd"><h2>Peringkat titik ukur</h2><span class="kl" id="rk">µg/m³</span></div><div id="rank"></div></div>
+</div>
+
+<div class="map" id="map"><span class="kl">Lihat lokasi di:</span></div>
+
+<footer>Sumber: Hasil pengukuran kualitas udara, Trotec BQ 30. Pengukuran sesaat per titik (bukan rata-rata 24 jam); pembanding baku mutu bersifat indikatif.</footer>
+</div>
+<div id="tip"></div>
+
+<script>
+const S=["MTs Serpong","MAN 1 Tangsel"],D=["9 Nov 2026","10 Nov 2026"],LOC=["Gerbang","Lapangan","Kelas","Depan Kelas"];
+const V=[[[133,191],[214,294],[122,178],[103,151]],[[97,134],[153,209],[93,135],[82,119]]];
+const LIM={pm25:{bm:55,who:15,t:"PM 2.5"},pm10:{bm:75,who:45,t:"PM 10"}};
+const COL=["var(--s1)","var(--s2)"],fmt=n=>n.toLocaleString("id-ID",{maximumFractionDigits:1});
+let P="pm25",F="all",sel=-1;
+const pi=()=>P==="pm25"?0:1;
+const all=[];S.forEach((s,si)=>LOC.forEach((l,li)=>all.push({si,li,s,l,a:V[si][li][0],b:V[si][li][1]})));
+const get=(o,p=P)=>p==="pm25"?o.a:o.b;
+const tip=document.getElementById("tip");
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+12;if(x+w>innerWidth-8)x=e.clientX-w-12;tip.style.left=x+"px";tip.style.top=e.clientY-10+"px"};
+const hideTip=()=>tip.style.opacity=0;
+const tipHtml=o=>`<b>${o.s} · ${o.l}</b><br>PM 2.5: ${o.a} µg/m³<br>PM 10: ${o.b} µg/m³<br>${LIM[P].t}: ${fmt(get(o)/LIM[P].bm)}× baku mutu · ${fmt(get(o)/LIM[P].who)}× WHO`;
+
+function kpi(){
+  const rows=all.filter(o=>F==="all"||+F===o.si),n=rows.length;
+  const avg=p=>rows.reduce((s,o)=>s+get(o,p),0)/n;
+  const mx=rows.reduce((b,o)=>get(o)>get(b)?o:b,rows[0]);
+  const over=rows.filter(o=>get(o)>LIM[P].bm).length;
+  document.getElementById("kpi").innerHTML=[
+    ["Rata-rata PM 2.5",fmt(avg("pm25"))+" <small>µg/m³</small>",fmt(avg("pm25")/LIM.pm25.bm)+"× baku mutu"],
+    ["Rata-rata PM 10",fmt(avg("pm10"))+" <small>µg/m³</small>",fmt(avg("pm10")/LIM.pm10.bm)+"× baku mutu"],
+    ["Tertinggi "+LIM[P].t,get(mx)+" <small>µg/m³</small>",mx.l+" · "+mx.s],
+    ["Di atas baku mutu "+LIM[P].t,over+" <small>dari "+n+" titik</small>","ambang "+LIM[P].bm+" µg/m³"]
+  ].map(k=>`<div class="card"><div class="kl">${k[0]}</div><div class="kv">${k[1]}</div><div class="ks">${k[2]}</div></div>`).join("");
+}
+
+function draw(){
+  const W=560,H=280,L=40,R=6,T=10,B=28,pw=W-L-R,ph=H-T-B,lim=LIM[P];
+  const mxv=Math.max(...all.map(o=>get(o)),lim.bm),step=mxv>200?100:50,mx=Math.ceil(mxv*1.05/step)*step,y=v=>T+ph-ph*v/mx;
+  let s="";
+  for(let v=0;v<=mx;v+=step)s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const gw=pw/LOC.length,bw=gw*.32;
+  LOC.forEach((l,li)=>{
+    s+=`<text x="${L+gw*li+gw/2}" y="${H-8}" text-anchor="middle">${l}</text>`;
+    S.forEach((_,si)=>{
+      const o=all[si*4+li],v=get(o),x=L+gw*li+gw/2+(si?2:-bw-2),on=F==="all"||+F===si,dim=!on||(sel>=0&&sel!==si*4+li);
+      s+=`<rect class="bar" data-k="${si*4+li}" x="${x}" y="${y(v)}" width="${bw}" height="${ph*v/mx}" rx="4" fill="${COL[si]}" opacity="${dim?.18:1}"/>`;
+      if(on)s+=`<text x="${x+bw/2}" y="${y(v)-4}" text-anchor="middle" style="fill:var(--ink);font-weight:600" pointer-events="none">${v}</text>`;
+    });
+  });
+  [["bm","var(--bm)"],["who","var(--who)"]].forEach(([k,c])=>{
+    const yy=y(lim[k]);s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`;
+  });
+  const c=document.getElementById("chart");c.innerHTML=s;
+  document.getElementById("mt").textContent=lim.t+" per lokasi (µg/m³)";
+  c.querySelectorAll(".bar").forEach(b=>{const o=all[+b.dataset.k];
+    b.onmousemove=e=>showTip(e,tipHtml(o));b.onmouseleave=hideTip;
+    b.onclick=()=>{sel=sel===+b.dataset.k?-1:+b.dataset.k;render()};});
+}
+
+function rank(){
+  const rows=all.map((o,k)=>({...o,k})).filter(o=>F==="all"||+F===o.si).sort((a,b)=>get(b)-get(a)),mx=Math.max(...rows.map(o=>get(o)));
+  const el=document.getElementById("rank");
+  el.innerHTML=rows.map(o=>`<div class="row ${sel>=0&&sel!==o.k?"dim":""}" data-k="${o.k}"><div class="n"><span>${o.l}</span><em>${o.s}</em></div><div class="t"><div class="f" style="width:${get(o)/mx*100}%;background:${COL[o.si]}"></div></div><div class="v">${get(o)}</div></div>`).join("");
+  document.getElementById("rk").textContent=LIM[P].t+" · µg/m³";
+  el.querySelectorAll(".row").forEach(r=>{const k=+r.dataset.k;
+    r.onmousemove=e=>showTip(e,tipHtml(all[k]));r.onmouseleave=hideTip;
+    r.onclick=()=>{sel=sel===k?-1:k;render()};});
+}
+function render(){kpi();draw();rank()}
+const seg=(id,key,fn)=>document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  [...e.currentTarget.children].forEach(x=>x.classList.toggle("on",x===b));fn(b.dataset[key]);sel=-1;render()};
+seg("sp","p",v=>P=v);seg("ss","s",v=>F=v);
+render();
+
+// Tautan lokasi (peta interaktif dibuka di Google Earth)
+const m=document.getElementById("map");
+const links=[["MTs Serpong","-6.3243,106.6637"],["MAN 1 Tangsel","MAN 1 Kota Tangerang Selatan"]];
+links.forEach(([n,q])=>{
+  const e=encodeURIComponent(q);
+  m.insertAdjacentHTML("beforeend",`<a target="_blank" rel="noopener" href="https://earth.google.com/web/search/${e}">🌍 ${n} · Google Earth</a><a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${e}">📍 ${n} · Maps</a>`);
+});
+</script>
+</body>
+</html>
